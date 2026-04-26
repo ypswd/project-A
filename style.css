@@ -1,0 +1,647 @@
+/* 共通 Start */
+*{
+	box-sizing: border-box;
+	font-family: 'Noto Serif JP', serif;
+}
+/* scroll-behaviorプロパティの初期値はautoで、スクロールスピードを変えるためにはsmoothを指定します。 */
+html{
+	scroll-behavior: smooth;
+}
+/* text-decorationプロパティはテキストの装飾線(上線、下線、打消し線)を描画します */
+/* <a>タグとは	、「Anchor（アンカー）」の略で、リンクの出発点や到達点を指定するタグです */
+a{
+	text-decoration: none;
+}
+/* <p>タグとは、HTMLのタグで「段落」を意味し、文章の段落ごとに使用します */ 
+p{
+	margin: 20px;
+	line-height: 1.8;
+}
+/* 画像を枠内に収める */
+/* 　レスポンシブウェブデザインで画像の大きさを最適化する */
+img{
+	max-width: 100%;
+	height: auto;
+}
+
+/* デフォルト SPサイズ */
+body{
+	background-color: #f3ece0;
+}
+.container{
+	/*background-color: #1adcdc;/* 削除 */
+	display: flex;
+	margin: 15px;
+	flex-direction: column;
+	/*
+	margin: 0 auto;
+	padding: 0 20px; /* 上下の余白0、左右の余白10
+	max-width: 1200px;
+	line-height: 1.6;*/
+}
+.container--large{
+	padding-left: 10%;
+}
+/* column
+.column{
+	display: flex;
+
+} */
+
+/* section margin ←要る？*/
+.message,
+.information,
+.menu{
+	margin-bottom: 40px;
+}
+
+/* heading */
+/*
+.message__heading information__heading menu__heading{
+	text-align: center;
+	padding-bottom: 20px;
+	border-bottom: 1px solid #ccc;
+}
+*/
+.c-btn {
+	position: relative;
+}
+.c-btn::before {
+	content: "";
+	width: 16px;
+	height: 24px;
+	background-image: url("./img/icn_arrow.png");
+	background-size: contain;
+	background-repeat: no-repeat;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	right: 20px;
+}
+.c-btn:after {
+	font-family: 'Font Awesome 5 Free';
+	font-weight: 900;
+	padding-left: 10px;
+}
+.c-btn:hover {
+	background-color: #444;
+	color: #fff;
+	transition: 0.3s;
+  }
+/* ↑↑↑共通 End↑↑↑ */
+
+
+
+/* ヘッダー　site-header layout 頁首區域*/
+.site-header{
+	position: fixed;
+	top: 0;
+	left: 0;
+	display: flex;
+	flex-wrap: wrap;
+	background-color: #e78f7c;
+	width: 100%;
+	height: 60px;
+	z-index: 10;/* 要素の重なり順を指定するもの。整数を指定し、値が大きくなるほど上に重ねて表示される */
+}
+@media (min-width:768px) {
+	.site-header {
+		align-items: center;
+		justify-content: space-between;
+	}
+}
+.site-logo{
+	/* display: flex; */
+	width: 100%;
+	font-size: 27px;
+	margin: 0;
+	padding: 15px 0 15px 15px;
+	color: #fff;
+	/* align-items:center */
+}
+@media (min-width:768px) {
+	.site-logo{
+		display: inline-block;
+		width: auto;
+	}
+}
+.site-header .site-nav{
+	width: 100%;
+}
+@media (min-width:768px) {
+	.site-header .site-nav{
+		width: auto;
+	}
+}
+.site-header .main-nav {
+	list-style: none; /* メニューの「・」をなくす　 */
+}
+.site-header .main-nav {
+	display: none; /* デフォルトではナビゲーションを非表示 */
+	padding: 0;
+	margin: 0;
+	background-color: #e78f7c;
+	border-bottom: 1px solid #ccc;
+}
+@media (min-width:768px) {
+	.site-header .main-nav {
+		display: block;
+		margin: 0;
+		border-bottom: none;
+		line-height: 0;
+	}
+}
+.site-header .main-nav__item a{
+	display: block; /* inlineからブロックにし、押せやすくなる */
+	padding: 20px;
+	border-top: 1px solid #ccc;
+	font-size: 15px;
+	color: white;
+}
+@media (min-width:768px) {
+	.site-header .main-nav__item a{
+		border-top: none;
+	}
+}
+.site-header .main-nav__item a:hover{
+	background-color: white;
+	color: #e78f7c;
+}
+/* スマホサイズの場合のhamburger switch　 */
+.site-header input[type="checkbox"]:checked ~ .main-nav {
+	display: block; /* チェックボックスにチェックが入っている場合にblock要素として表示 */
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+.site-header input[type="checkbox"]:checked ~ .main-nav__item {
+	flex: 1;
+	line-height: 0;
+}
+@media (min-width:768px) {
+	.site-header input[type="checkbox"]:checked ~ .main-nav,
+	.site-header input[type="checkbox"]~ .main-nav {
+		display: flex;
+		flex-direction: row;
+	}
+}
+
+/* ↓↓↓ここからは body の設定↓↓↓ */
+/* セッション： main-visual(mv) */
+.main-visual{
+	background-image: url(./img/mv.png) ;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	align-items: center;
+	height: 700px;
+	width: auto;
+	color: #f3ece0;
+}
+.main-visual__title{
+	font-family: "Shadows Into Light", cursive;
+	margin-bottom: 0;
+	font-size: 60px;
+	font-weight: bold;
+	color: rgb(144, 214, 122);
+}
+.main-visual__content{
+	margin-top: 20px;
+	font-size: 20px;
+}
+@media (min-width:768px) {
+	.main-visual{
+		height: 700px;
+	}
+}
+
+.main-visual .container{
+	flex: 1 1 auto;
+}
+.main-visual .container__inner{
+	background-color: rgba(157, 126, 71, 0.653);
+	max-width: 650px;
+	padding: 20px;
+}
+
+
+/* セッション： メッセージ　message */
+.message .container{
+	flex-direction: column;  /* アイテムが垂直方向に配置される */
+}
+.message .message__item{
+	flex: 1 1 auto;
+}
+.message .message__photo img{
+	height: 250px;
+	width: 100%;
+    object-fit: cover;
+	/* object-fit: contain; */
+	/* object-fit: fill; */
+}
+.message .message__text {
+	font-weight:normal;
+	text-align: center;
+	line-height: 1.8rem;
+}
+
+@media (min-width:768px) {
+.object {
+	display: flex;
+	justify-content: center; /* 横並びの要素を中央寄せに配置する */
+}
+.object .message__text,
+.object .message__photo img{
+  width: 500px;
+  height: auto;
+}
+.object1 .message__text,
+.object3 .message__text {
+	display: flex;
+	align-items: center;
+	margin-left: 10px;
+	text-align: start;
+}
+.object2 .message__text {
+	display: flex;
+	align-items: center;
+	margin-right: 10px;
+	text-align: start;
+}
+.object2{
+	flex-direction: row-reverse;
+}
+}
+
+/* セッション：お知らせnews */
+/*　↓↓下のボーダーラインの太さ、色などを一括して指定するプロパティ↓↓↓ */
+.news .container{
+	flex: 1 1 auto;
+}
+.news__heading__jp {
+	color: #e78f7c;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 16px;
+	font-weight: normal;
+	margin: 0;
+	padding: 0;
+}
+.news__heading__en {
+	color: #e78f7c;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 28px;
+	font-weight: bold;
+	margin: 0;
+	padding: 0;
+}
+.news__heading__en::after  { 
+	background-color: #8c6f5adb;
+	content: '';
+	height: 4px;
+	margin-top: 12px;
+	width: 80px;
+}
+.date {
+	font-size: 16px;
+	margin-right: 10px;
+}
+.category {
+	display: inline-block; /* 幅・高さの指定するため */
+	color: #fff;
+	width: 120px;
+	font-size: 14px;
+	text-align: center;
+	margin-right: 10px;
+	padding: 2px 10px;
+	background-color: #8c6f5adb;
+}
+.news_list {
+	display: flex;
+	margin: 20px 0;
+	border-top: dashed #8c6f5adb 1px;  /* 要素の境界ボックスの「上部」の線のスタイルを指定： style、color、width */
+	width: auto;
+	overflow: hidden;
+}
+.news_list li {
+	padding: 10px 5px;
+	line-height: 20px;/* 行間を調整する */
+	border-bottom: dashed #8c6f5adb 1px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+/* 切り取られたテキストを表現するために省略記号'…'を表示 */
+/* 要素のボックスからはみ出た部分を隠す */
+}
+.news_text a {
+	color: #333;
+	display: flex;
+	margin-top: 10px;
+}
+.news_btn {
+	display: flex;
+	justify-content: center;
+	padding-top: 65px;
+}
+.news_btn a {
+	background-color:  rgba(157, 126, 71, 0.875);
+	background-image: url(".//img/icn_tri.png");
+	background-position: right 20px center;
+	background-repeat: no-repeat;
+	background-size: 8px 12px;
+	border-radius: 24px;
+	color: #fff;
+	font-size: 18px;
+	font-weight: bold;
+	line-height: 1;
+	padding: 15px 84px;
+	text-align: center;
+}
+	
+@media screen and (min-width:768px) {
+	.news .container {
+	width: 90%;
+	max-width:1000px;
+	margin: 50px auto;
+	}
+	.news_list {
+	border-top: dashed #8c6f5adb 1px;
+	display: flex;
+	width: auto;
+	flex-wrap: nowrap; /*flexアイテムを折り返さない*/
+	overflow: hidden;
+	}
+	.news_list li {
+	display: flex;
+	list-style:none;
+	padding: 10px 5px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	}
+}
+
+/* セッション：おすすめメニュー menu */
+.menu{
+	margin-top: 20px;
+	padding-bottom: 40px;
+	padding-top: 52px;
+}
+.menu__heading__jp {
+	color: #e78f7c;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 16px;
+	font-weight: normal;
+	margin: 0;
+	padding: 0;
+}
+.menu__heading__en {
+	color: #e78f7c;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 28px;
+	font-weight: bold;
+	margin: 0;
+	padding: 0;
+}
+.menu__heading__en::after  { 
+	background-color: #8c6f5adb;
+	content: '';
+	height: 4px;
+	margin-top: 12px;
+	width: 80px;
+	margin-bottom: 20px;
+}
+.row {
+	flex-direction: column;
+}
+.menu .col {
+	display: flex;
+}
+.menu a {
+	text-decoration: none;
+}
+.menu__item {
+	display: flex;
+	flex-direction: column; /* itemname、text、imgの並び方 */
+}
+.menu__itemname {
+	color: #e78f7c;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 1;
+	text-align:center;
+	margin-top: 12px;
+	order: 2;
+}
+.menu__text {
+	color: #000;
+	line-height: 1.875;
+	order: 3;
+	padding: 20px 0;
+}
+.menu__img img {
+	order: 1;
+	height: 280px;
+	width: 100%;
+    object-fit: cover;
+/* ↑違うサイズの写真を指定された枠内におさまるように表示したい場合↑ */
+   padding: 3px;
+}
+
+.menu__btn a {
+	background-color:  rgba(157, 126, 71, 0.875);/*　やめて、擬似要素を使う or */
+	background-image: url(".//img/icn_tri.png");
+	background-position: right 20px center;
+	background-repeat: no-repeat;
+	background-size: 8px 12px;
+	border-radius: 24px;
+	color: #fff;
+	font-size: 18px;
+	font-weight: bold;
+	line-height: 1;
+	padding: 15px 84px;
+	text-align: center;
+}
+.menu__btn {
+	display: flex;
+	justify-content: center;
+	padding-top: 65px;
+}
+@media (min-width:768px) {
+	.row {
+		display: flex;
+		flex-direction: row;
+	}
+	.menu .col {
+		flex: 1;
+		justify-content: center;
+	}
+	.menu__item {
+		display: flex;
+		flex-direction: column; /* itemname、text、imgの並び方 */
+	}
+	.menu__itemname {
+		size: 10px;
+		margin-top: 10px;
+	}
+	.menu__text {
+		flex: 1;
+		padding: 10px 5px;
+	}
+	.menu__img img {
+		flex: 1;
+		height: 200px;
+		width: 322.34px;
+		object-fit: cover;
+	    padding: 3px;
+	}
+}
+
+/* フッター　footer頁尾區域 */
+footer {
+	background-color: #e78f7c;
+	color: #fff;
+	margin-top: 75px;
+	padding: 50px 0;
+}
+.footer .container {
+	display: flex;
+	margin-left: auto;
+	margin-right: auto;
+	width: 1116px;
+} 
+.footer__content {
+	align-items: flex-end;
+	display: flex;
+	justify-content: space-between;
+}
+.footer__copyright{
+	text-align: center;
+	font-size: 12px;
+	margin-bottom: 0;
+}
+.footer__address {
+	text-align: right;
+}
+.copyright{
+	text-align: center;
+	font-size: 12px;
+	margin-bottom: 0;
+}
+
+/* その他の設定　others */
+
+/* span要素でハンバーガーメニューを実現させる */
+/* hamburger icon */
+.site-header .site-nav__toggle {
+	display: none; /* チェックボックスのみ非表示 */
+}
+.site-header .site-nav__toggle-label{
+	position: absolute; /*　絶対配置を指定する値 */
+	display: block;  /*　ひとつのブロックとして認識され、コンテンツをひとつにまとめるための要素のこと */
+	top: 10px;  /*　位置の指定 */
+	right: 10px;  /*　位置の指定 */
+}
+.site-header .site-nav__toggle-label span {
+	display: block;
+	width: 40px;
+	height: 40px;
+	background-color:  #f3ece0;
+	cursor: pointer; /* マウスホバー時にカーソルを指のマークに変更 */
+}
+/* ↓↓↓spanの四角中身の要素を極端に小さし、何も表示されなくなる↓↓↓ */
+.site-header .site-nav__toggle-label span span{
+	display: block;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+}
+ /*　↓↓↓ハンバガーのライン↓↓↓ */
+.site-header .site-nav__toggle-label span span::before,
+.site-header .site-nav__toggle-label span span::after,
+.site-header .site-nav__toggle-label span::after {
+	position: absolute;
+	left: 10px;
+	content: "";
+	width: 20px;
+	height: 3px;
+	background-color: #e78f7c;
+}
+ /*　↓↓↓1本目の線の位置指定↓↓↓ */
+.site-header .site-nav__toggle-label span span::before {
+	top: 10px;
+}
+ /*　↓↓↓2本目の線の位置指定↓↓↓ */
+.site-header .site-nav__toggle-label span span::after {
+	top: 18px;
+}
+ /*　↓↓↓3本目の線の位置指定↓↓↓ */
+.site-header .site-nav__toggle-label span::after {
+	bottom: 10px;
+}
+/* ↓↓↓幅が 768px 以上 タブレットサイズになった場合「なし」↓↓↓ */
+@media (min-width:768px) {
+	.site-header .site-nav__toggle-label{
+		display: none;
+	}
+}
+
+/* hamburger icon checked クリックされた場合 */
+.site-header input[type="checkbox"]:checked ~ .site-nav__toggle-label span span::before {
+	top: 19px;
+	transform: rotate(-45deg);
+	-webkit-transform: rotate(-45deg);
+}
+ /*　↓↓↓2本目の線を消す↓↓↓ */
+.site-header input[type="checkbox"]:checked ~ .site-nav__toggle-label span span::after{
+	display: none;
+}
+.site-header input[type="checkbox"]:checked ~ .site-nav__toggle-label span::after {
+	top: 19px;
+	transform: rotate(45deg);
+	-webkit-transform: rotate(45deg);
+}
+
+
+/* go-to-top */
+.g-btn{
+	display: inline-block;
+	border: 2px solid snow;
+	font-weight: bold;
+	padding: 10px 20px;
+	font-size: 14px;
+	color: snow;
+	transition: all 0.5s; /* アニメーションをつける */
+	cursor: pointer;  /* マウスホバー時にカーソルを指のマークに変更 */
+}
+.g-btn:hover{
+/*	background-color: #000;*/
+	color: #fff;
+}
+.go-to-top{
+	position: fixed; /* 固定配置の利用 */
+	z-index: 1; /* 重なりの優先度の設定 */
+	font-size: 12px;
+	right: 22px; /* 画面の右端より22pxに配置 */
+	bottom: 22px; /* 画面の下部より22pxに配置 */
+}
+ /* ボタンの装飾 */
+.go-to-top button{
+	display: inline-block; /* 高さを持つ設定 */
+	padding: 10px; /* 上下左右の余白 */
+	background-color: rgba(157, 126, 71, 0.875);
+	border: none; /* デフォルトのボーダーを非表示 */
+	border-radius: 25px 25px; /* 四角要素の境界の角を丸める */
+	color: #fff;
+	cursor: pointer; /* マウスホバー時にカーソルを指のマークに変更 */
+}
+ /* マウスホバー時のボタンの装飾 */
+.go-to-top button:hover{
+	background-color: #2e2d2dd2;
+	color: #ffffffe1;
+	}
